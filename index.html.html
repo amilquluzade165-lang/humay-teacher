@@ -1,0 +1,1148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Thank You, Humay Teacher! 💛</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & Playfair Display -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        cream: '#FAF7F2',
+                        warmBeige: '#F2E8DC',
+                        coffee: '#6B4423',
+                        coffeeDark: '#4E3017',
+                        gold: '#D4A373',
+                        softPink: '#E6B8A2',
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Базовые стили и плавная прокрутка */
+        html {
+            scroll-behavior: smooth;
+        }
+        body {
+            background-color: #FAF7F2;
+            color: #4E3017;
+            overflow-x: hidden;
+        }
+
+        /* Плавающие фоновые слова и символы */
+        .floating-bg {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 0;
+            overflow: hidden;
+        }
+        .float-item {
+            position: absolute;
+            color: #D4A373;
+            opacity: 0.22;
+            font-family: 'Playfair Display', serif;
+            font-style: italic;
+            user-select: none;
+            animation: driftUp linear infinite;
+        }
+        @keyframes driftUp {
+            0% {
+                transform: translateY(105vh) rotate(0deg) scale(0.9);
+                opacity: 0;
+            }
+            15% {
+                opacity: 0.25;
+            }
+            85% {
+                opacity: 0.25;
+            }
+            100% {
+                transform: translateY(-15vh) rotate(12deg) scale(1.1);
+                opacity: 0;
+            }
+        }
+
+        /* Анимация парения аватара Humay Teacher */
+        .avatar-float {
+            animation: avatarFloat 4.2s ease-in-out infinite;
+            transform-origin: center bottom;
+            cursor: pointer;
+            transition: transform 0.25s ease;
+        }
+        .avatar-float:active {
+            transform: scale(0.96);
+        }
+        @keyframes avatarFloat {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+
+        /* Анимация помахивания рукой */
+        .waving-hand {
+            transform-origin: 185px 215px;
+            animation: wave 2.8s ease-in-out infinite;
+        }
+        @keyframes wave {
+            0%, 100% { transform: rotate(0deg); }
+            15% { transform: rotate(18deg); }
+            30% { transform: rotate(-6deg); }
+            45% { transform: rotate(15deg); }
+            60% { transform: rotate(0deg); }
+        }
+
+        /* Анимация моргания */
+        .eye-lid {
+            transform-origin: center;
+            animation: blink 4.8s infinite;
+        }
+        @keyframes blink {
+            0%, 92%, 96%, 100% { transform: scaleY(1); }
+            94% { transform: scaleY(0.1); }
+        }
+
+        /* Всплывающие комплименты и сердечки при клике на аватар */
+        .pop-particle {
+            position: fixed;
+            pointer-events: none;
+            z-index: 50;
+            font-weight: 600;
+            animation: popUpFade 1.4s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+            text-shadow: 0 2px 8px rgba(107, 68, 35, 0.15);
+        }
+        @keyframes popUpFade {
+            0% {
+                opacity: 1;
+                transform: translate(-50%, -50%) scale(0.6) rotate(var(--rot));
+            }
+            40% {
+                opacity: 1;
+                transform: translate(-50%, -120%) scale(1.1) rotate(var(--rot));
+            }
+            100% {
+                opacity: 0;
+                transform: translate(-50%, -210%) scale(0.95) rotate(var(--rot));
+            }
+        }
+
+        /* Конфетти для кнопки "Отправить еще одно спасибо" */
+        .confetti-piece {
+            position: fixed;
+            pointer-events: none;
+            z-index: 60;
+            animation: confettiFall var(--dur) ease-out forwards;
+        }
+        @keyframes confettiFall {
+            0% {
+                opacity: 1;
+                transform: translate(0, 0) rotate(0deg) scale(1);
+            }
+            100% {
+                opacity: 0;
+                transform: translate(var(--tx), var(--ty)) rotate(var(--rot)) scale(0.5);
+            }
+        }
+
+        /* Анимация появления карточек при прокрутке */
+        .reveal {
+            opacity: 0;
+            transform: translateY(28px);
+            transition: all 0.75s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Тонкая декоративная тень */
+        .soft-card {
+            background: rgba(255, 255, 255, 0.78);
+            backdrop-filter: blur(8px);
+            border: 1px solid rgba(212, 163, 115, 0.25);
+            box-shadow: 0 12px 32px -12px rgba(107, 68, 35, 0.12);
+        }
+
+        /* --- Анимации для интерактивной сцены в классе --- */
+        .teacher-pointer-arm {
+            transform-origin: 186px 158px;
+            animation: pointerGesture 3.6s ease-in-out infinite;
+        }
+        @keyframes pointerGesture {
+            0%, 100% { transform: rotate(-6deg); }
+            45% { transform: rotate(10deg); }
+            70% { transform: rotate(-2deg); }
+        }
+
+        .teacher-explain-bob {
+            transform-origin: 218px 255px;
+            animation: explainBob 3.2s ease-in-out infinite;
+        }
+        @keyframes explainBob {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-3px) rotate(0.8deg); }
+        }
+
+        .student-bob-1 {
+            animation: studentBob 2.9s ease-in-out infinite;
+        }
+        .student-bob-2 {
+            animation: studentBob 3.4s ease-in-out infinite 0.5s;
+        }
+        .student-bob-3 {
+            animation: studentBob 3.1s ease-in-out infinite 0.9s;
+        }
+        .student-bob-4 {
+            animation: studentBob 2.7s ease-in-out infinite 0.2s;
+        }
+        @keyframes studentBob {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-3.5px); }
+        }
+
+        .hand-raise {
+            transform-origin: 416px 218px;
+            animation: raiseHand 3.2s ease-in-out infinite;
+        }
+        @keyframes raiseHand {
+            0%, 100% { transform: rotate(0deg); }
+            35%, 65% { transform: rotate(-24deg) translateY(-4px); }
+        }
+
+        .bubble-float {
+            animation: bubbleDrift 4.4s ease-in-out infinite;
+        }
+        .bubble-float-delay {
+            animation: bubbleDrift 4.8s ease-in-out infinite 1.8s;
+        }
+        @keyframes bubbleDrift {
+            0%, 100% { transform: translateY(0px); opacity: 0.92; }
+            50% { transform: translateY(-7px); opacity: 1; }
+        }
+
+        .student-cheer {
+            animation: cheerBounce 0.55s cubic-bezier(0.28, 0.84, 0.42, 1) 2;
+        }
+        @keyframes cheerBounce {
+            0%, 100% { transform: translateY(0); }
+            45% { transform: translateY(-11px); }
+        }
+
+        .board-text-pop {
+            animation: boardPop 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        @keyframes boardPop {
+            0% { opacity: 0.3; transform: scale(0.95); }
+            100% { opacity: 1; transform: scale(1); }
+        }
+    </style>
+</head>
+<body class="relative min-h-screen antialiased selection:bg-softPink selection:text-coffeeDark">
+
+    <!-- Плавающие английские слова и звездочки на фоне -->
+    <div id="floating-bg" class="floating-bg" aria-hidden="true"></div>
+
+    <!-- Навигация -->
+    <header class="sticky top-0 z-40 bg-cream/85 backdrop-blur-md border-b border-gold/20">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+            <a href="#top" class="font-serif font-semibold text-lg sm:text-xl text-coffee flex items-center gap-2">
+                <span>Humay Teacher</span>
+                <span class="text-gold">✦</span>
+            </a>
+            <nav class="hidden sm:flex items-center gap-6 text-sm font-medium text-coffee/80">
+                <a href="#classroom" class="hover:text-coffee transition">In the Classroom</a>
+                <a href="#appreciate" class="hover:text-coffee transition">Why We Appreciate You</a>
+                <a href="#wall" class="hover:text-coffee transition">Wall of Gratitude</a>
+                <a href="#journey" class="hover:text-coffee transition">Our Journey</a>
+            </nav>
+            <button id="header-hug-btn" class="px-4 py-2 rounded-full bg-coffee text-cream text-xs sm:text-sm font-medium hover:bg-coffeeDark transition shadow-sm flex items-center gap-1.5">
+                <span>💛</span>
+                <span>Say Thank You</span>
+            </button>
+        </div>
+    </header>
+
+    <main id="top" class="relative z-10">
+
+        <!-- HERO-СЕКЦИЯ -->
+        <section class="max-w-5xl mx-auto px-4 sm:px-6 pt-12 pb-16 sm:pt-20 sm:pb-24">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+                
+                <!-- Текстовая часть -->
+                <div class="lg:col-span-7 text-center lg:text-left space-y-6">
+                    <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-warmBeige text-coffee text-xs sm:text-sm font-medium border border-gold/30">
+                        <span>✨</span>
+                        <span>Best English Teacher Ever</span>
+                    </div>
+
+                    <h1 class="font-serif text-4xl sm:text-5xl lg:text-6xl font-bold text-coffeeDark leading-tight">
+                        Thank You, <br class="hidden sm:inline" />
+                        <span class="text-coffee italic">Humay Teacher!</span> 💛
+                    </h1>
+
+                    <p class="text-base sm:text-lg text-coffee/80 max-w-xl mx-auto lg:mx-0 leading-relaxed">
+                        Thank you for the knowledge, patience, inspiration, and every incredible English lesson! You taught us not just grammar rules, but a true love for the language and confidence in ourselves.
+                    </p>
+
+                    <div class="flex flex-wrap items-center justify-center lg:justify-start gap-4 pt-2">
+                        <a href="#wall" class="px-7 py-3.5 rounded-full bg-coffee text-cream font-medium hover:bg-coffeeDark transition shadow-md hover:shadow-lg transform hover:-translate-y-0.5">
+                            Read Wishes 💌
+                        </a>
+                        <div class="px-5 py-3 rounded-full bg-white/80 border border-gold/30 text-coffee text-sm font-medium flex items-center gap-2 shadow-sm">
+                            <span>Hugs sent:</span>
+                            <span id="hero-hug-count" class="font-bold text-coffeeDark text-base">128</span>
+                            <span>🤗</span>
+                        </div>
+                    </div>
+
+                    <p class="text-xs text-coffee/60 italic pt-1">
+                        Click on Humay Teacher’s avatar to send her a compliment and hearts ✨
+                    </p>
+                </div>
+
+                <!-- Стилизованная анимированная SVG-моделька Humay Teacher -->
+                <div class="lg:col-span-5 flex flex-col items-center">
+                    <div class="relative p-6 sm:p-8 rounded-[2.5rem] bg-warmBeige/60 border border-gold/30 shadow-inner">
+                        <!-- Декоративное сияние позади -->
+                        <div class="absolute inset-4 rounded-full bg-gradient-to-tr from-softPink/30 via-gold/20 to-white/60 blur-xl"></div>
+
+                        <!-- Интерактивный SVG-аватар -->
+                        <div id="humay-avatar" class="avatar-float relative z-10 w-64 sm:w-72 select-none" role="button" tabindex="0" aria-label="Click to send a compliment to Humay Teacher">
+                            <svg viewBox="0 0 260 320" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full h-auto drop-shadow-xl">
+                                <!-- Фоновый мягкий круг -->
+                                <circle cx="130" cy="145" r="108" fill="#FFFDF9" stroke="#D4A373" stroke-width="2" stroke-dasharray="6 6" opacity="0.85"/>
+                                
+                                <!-- Аккуратный темный пучок (волосы сзади) -->
+                                <circle cx="130" cy="64" r="24" fill="#2A1C16"/>
+                                <path d="M108 66 C115 58, 145 58, 152 66" stroke="#D4A373" stroke-width="3" stroke-linecap="round"/>
+
+                                <!-- Правая рука (машущая) -->
+                                <g class="waving-hand">
+                                    <!-- Рукав кремового свитера -->
+                                    <path d="M178 192 C198 178, 212 158, 216 144" stroke="#F6EFE2" stroke-width="26" stroke-linecap="round"/>
+                                    <path d="M178 192 C198 178, 212 158, 216 144" stroke="#E8DEC9" stroke-width="26" stroke-linecap="round" stroke-dasharray="2 8" opacity="0.35"/>
+                                    <!-- Ладошка -->
+                                    <circle cx="218" cy="138" r="11" fill="#E6B99B"/>
+                                    <path d="M214 132 L212 122 M219 130 L219 119 M224 132 L226 123" stroke="#E6B99B" stroke-width="4" stroke-linecap="round"/>
+                                </g>
+
+                                <!-- Коричневая юбка -->
+                                <path d="M84 252 L176 252 L192 315 L68 315 Z" fill="#8C6D58"/>
+                                <path d="M130 252 L130 315" stroke="#6B4423" stroke-width="1.5" opacity="0.25"/>
+                                <!-- Маленький кармашек как на фото -->
+                                <rect x="142" y="270" width="24" height="22" rx="3" stroke="#6B4423" stroke-width="1.2" opacity="0.3"/>
+
+                                <!-- Тело: уютный кремовый свитер с высоким горлом -->
+                                <path d="M78 184 C78 164, 182 164, 182 184 L184 256 L76 256 Z" fill="#F9F3E6"/>
+                                <!-- Фактура вязки свитера -->
+                                <g stroke="#E3D5BD" stroke-width="1.5" opacity="0.6">
+                                    <line x1="95" y1="185" x2="95" y2="252"/>
+                                    <line x1="112" y1="180" x2="112" y2="252"/>
+                                    <line x1="130" y1="180" x2="130" y2="252"/>
+                                    <line x1="148" y1="180" x2="148" y2="252"/>
+                                    <line x1="165" y1="185" x2="165" y2="252"/>
+                                </g>
+                                <!-- Высокий ворот свитера -->
+                                <rect x="108" y="150" width="44" height="26" rx="10" fill="#F2E7D3" stroke="#E3D5BD" stroke-width="1.5"/>
+
+                                <!-- Левая рука, держащая книгу английского -->
+                                <path d="M82 192 C66 208, 66 232, 92 238" stroke="#F6EFE2" stroke-width="24" stroke-linecap="round"/>
+                                <!-- Книга в руке -->
+                                <g transform="rotate(-10 88 228)">
+                                    <rect x="74" y="205" width="46" height="54" rx="5" fill="#6B4423"/>
+                                    <rect x="79" y="209" width="38" height="46" rx="3" fill="#D4A373" opacity="0.9"/>
+                                    <text x="98" y="230" text-anchor="middle" fill="#FFFDF9" font-size="9" font-weight="700" font-family="Inter, sans-serif">ENG</text>
+                                    <line x1="86" y1="238" x2="110" y2="238" stroke="#FFFDF9" stroke-width="2" stroke-linecap="round"/>
+                                    <line x1="86" y1="244" x2="104" y2="244" stroke="#FFFDF9" stroke-width="2" stroke-linecap="round"/>
+                                </g>
+                                <!-- Кисть на книге -->
+                                <circle cx="94" cy="238" r="10" fill="#E6B99B"/>
+
+                                <!-- Шея -->
+                                <rect x="119" y="138" width="22" height="18" rx="6" fill="#D8A788"/>
+
+                                <!-- Голова -->
+                                <ellipse cx="130" cy="112" rx="34" ry="39" fill="#E6B99B"/>
+                                
+                                <!-- Золотые серьги-колечки -->
+                                <circle cx="95" cy="122" r="5" stroke="#D4A373" stroke-width="2.2" fill="none"/>
+                                <circle cx="165" cy="122" r="5" stroke="#D4A373" stroke-width="2.2" fill="none"/>
+
+                                <!-- Передние волосы (гладко зачесаны в пучок) -->
+                                <path d="M96 108 C94 76, 114 68, 130 68 C146 68, 166 76, 164 108 C158 92, 146 84, 130 82 C114 84, 102 92, 96 108 Z" fill="#2A1C16"/>
+
+                                <!-- Нежный румянец -->
+                                <ellipse cx="109" cy="122" rx="6" ry="3.5" fill="#E6B8A2" opacity="0.6"/>
+                                <ellipse cx="151" cy="122" rx="6" ry="3.5" fill="#E6B8A2" opacity="0.6"/>
+
+                                <!-- Брови -->
+                                <path d="M106 102 Q115 97 123 101" stroke="#2A1C16" stroke-width="2.4" stroke-linecap="round" fill="none"/>
+                                <path d="M137 101 Q145 97 154 102" stroke="#2A1C16" stroke-width="2.4" stroke-linecap="round" fill="none"/>
+
+                                <!-- Глаза с анимацией моргания -->
+                                <g class="eye-lid">
+                                    <ellipse cx="115" cy="112" rx="4.2" ry="5" fill="#2A1C16"/>
+                                    <circle cx="116.5" cy="110.5" r="1.5" fill="#FFFFFF"/>
+                                    <ellipse cx="145" cy="112" rx="4.2" ry="5" fill="#2A1C16"/>
+                                    <circle cx="146.5" cy="110.5" r="1.5" fill="#FFFFFF"/>
+                                </g>
+
+                                <!-- Носик -->
+                                <path d="M130 116 L128 124 Q130 126 133 124" stroke="#C59070" stroke-width="1.8" stroke-linecap="round" fill="none"/>
+
+                                <!-- Добрая улыбка -->
+                                <path d="M118 131 Q130 142 142 131" stroke="#8C4E41" stroke-width="2.4" stroke-linecap="round" fill="none"/>
+                            </svg>
+                        </div>
+
+                        <!-- Подпись под аватаром -->
+                        <div class="text-center mt-2">
+                            <span class="inline-block px-4 py-1 rounded-full bg-white/90 text-coffee text-xs font-semibold shadow-sm border border-gold/25">
+                                Click me! ✨
+                            </span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- NEW INTERACTIVE CLASSROOM SECTION -->
+        <section id="classroom" class="max-w-5xl mx-auto px-4 sm:px-6 py-10 sm:py-16">
+            <div class="text-center max-w-2xl mx-auto mb-8 reveal">
+                <span class="text-gold font-medium text-sm tracking-widest uppercase">Where the Magic Happened</span>
+                <h2 class="font-serif text-3xl sm:text-4xl font-bold text-coffeeDark mt-2">
+                    In the Classroom with Humay Teacher
+                </h2>
+                <p class="text-coffee/75 text-sm sm:text-base mt-3">
+                    Click on the chalkboard or press the button below to start a mini English lesson! ✨
+                </p>
+            </div>
+
+            <div class="soft-card rounded-[2.5rem] p-4 sm:p-8 reveal">
+                <div class="relative rounded-3xl overflow-hidden bg-gradient-to-b from-[#FFFDF9] to-[#F2E8DC] border border-gold/30 shadow-inner">
+                    <!-- Animated Classroom SVG Scene -->
+                    <svg id="classroom-svg" viewBox="0 0 680 340" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full h-auto block select-none">
+                        <!-- Wall & Warm Floor -->
+                        <rect width="680" height="260" fill="#FAF5EC"/>
+                        <rect y="260" width="680" height="80" fill="#E8D8C3"/>
+                        <line x1="0" y1="260" x2="680" y2="260" stroke="#D4A373" stroke-width="2" opacity="0.5"/>
+
+                        <!-- Subtle Floating Background Stars -->
+                        <text x="26" y="42" fill="#D4A373" font-size="14" opacity="0.65">✦</text>
+                        <text x="640" y="54" fill="#D4A373" font-size="12" opacity="0.6">★</text>
+                        <text x="315" y="34" fill="#E6B8A2" font-size="13" opacity="0.7">✧</text>
+
+                        <!-- Cozy Chalkboard (Clickable) -->
+                        <g id="classroom-board" class="cursor-pointer" role="button" tabindex="0" aria-label="Click to change the English lesson on the chalkboard">
+                            <!-- Wooden Frame -->
+                            <rect x="34" y="44" width="212" height="140" rx="12" fill="#8C6239" stroke="#6B4423" stroke-width="3"/>
+                            <!-- Dark Green/Slate Board Surface -->
+                            <rect x="44" y="54" width="192" height="120" rx="7" fill="#2F4A3C"/>
+                            <!-- Chalk Tray -->
+                            <rect x="28" y="180" width="224" height="10" rx="4" fill="#6B4423"/>
+                            <rect x="64" y="176" width="18" height="4" rx="2" fill="#FAF7F2"/>
+                            <rect x="88" y="176" width="14" height="4" rx="2" fill="#FDE68A"/>
+
+                            <!-- Chalk Text Content -->
+                            <g id="board-text-group">
+                                <text x="140" y="78" text-anchor="middle" fill="#FDE68A" font-size="10.5" font-family="Inter, sans-serif" font-weight="700" letter-spacing="1">IELTS  •  PET (B1)</text>
+                                <line x1="62" y1="86" x2="218" y2="86" stroke="#FFFFFF" stroke-width="1" opacity="0.3" stroke-dasharray="4 3"/>
+                                <text id="board-phrase-main" x="140" y="114" text-anchor="middle" fill="#FFFFFF" font-size="13.5" font-family="Playfair Display, serif" font-style="italic" font-weight="600">Reading • Writing</text>
+                                <text id="board-phrase-sub" x="140" y="134" text-anchor="middle" fill="#FFFFFF" font-size="13.5" font-family="Playfair Display, serif" font-style="italic" font-weight="600">Listening • Speaking</text>
+                                <text id="board-phrase-tip" x="140" y="158" text-anchor="middle" fill="#D4E8DC" font-size="9.5" font-family="Inter, sans-serif">Band 7.5+ Goal! ★</text>
+                            </g>
+                        </g>
+
+                        <!-- Floating Speech Bubbles -->
+                        <g class="bubble-float">
+                            <rect x="278" y="34" width="106" height="28" rx="14" fill="#FFFFFF" stroke="#D4A373" stroke-width="1.5"/>
+                            <path d="M298 62 L292 70 L308 62 Z" fill="#FFFFFF"/>
+                            <text x="331" y="52" text-anchor="middle" fill="#6B4423" font-size="10.2" font-weight="600" font-family="Inter, sans-serif">Band 7.5+ Goal! 💛</text>
+                        </g>
+                        <g class="bubble-float-delay">
+                            <rect x="462" y="42" width="126" height="28" rx="14" fill="#FFFFFF" stroke="#D4A373" stroke-width="1.5"/>
+                            <path d="M510 70 L504 78 L520 70 Z" fill="#FFFFFF"/>
+                            <text x="525" y="60" text-anchor="middle" fill="#6B4423" font-size="10.2" font-weight="600" font-family="Inter, sans-serif">Great vocabulary! ✨</text>
+                        </g>
+
+                        <!-- Classroom Window on Right -->
+                        <rect x="526" y="84" width="116" height="96" rx="10" fill="#E3F0F5" stroke="#D4A373" stroke-width="4"/>
+                        <line x1="584" y1="84" x2="584" y2="180" stroke="#D4A373" stroke-width="3"/>
+                        <line x1="526" y1="132" x2="642" y2="132" stroke="#D4A373" stroke-width="3"/>
+                        <circle cx="614" cy="108" r="10" fill="#FDE68A" opacity="0.85"/>
+
+                        <!-- HUMAY TEACHER (Soft Peach/Blush Open-Front Short-Sleeve Blazer + Black Top + Matching Long Flowing Skirt + Voluminous Curly Dark Hair + Delicate Gold Clover Jewelry) -->
+                        <g class="teacher-explain-bob">
+                            <!-- Voluminous Dark Curly Hair (Pulled neatly back at crown, rich curls cascading behind shoulders) -->
+                            <g fill="#1E1411">
+                                <!-- Main back volume -->
+                                <ellipse cx="218" cy="126" rx="29" ry="38"/>
+                                <!-- Cascading side curls behind shoulders -->
+                                <circle cx="190" cy="112" r="11"/>
+                                <circle cx="185" cy="126" r="12.5"/>
+                                <circle cx="186" cy="142" r="13"/>
+                                <circle cx="191" cy="158" r="12"/>
+                                <circle cx="196" cy="171" r="10"/>
+                                <circle cx="246" cy="112" r="11"/>
+                                <circle cx="251" cy="126" r="12.5"/>
+                                <circle cx="250" cy="142" r="13"/>
+                                <circle cx="245" cy="158" r="12"/>
+                                <circle cx="240" cy="171" r="10"/>
+                                <!-- Subtle curl texture highlights -->
+                                <path d="M186 130 C180 135, 181 144, 187 148 M250 130 C256 135, 255 144, 249 148" stroke="#34231D" stroke-width="1.6" stroke-linecap="round" fill="none"/>
+                                <!-- Crown puffs pulled back neatly -->
+                                <circle cx="204" cy="91" r="8.5"/>
+                                <circle cx="218" cy="87" r="9.5"/>
+                                <circle cx="232" cy="91" r="8.5"/>
+                            </g>
+
+                            <!-- Teacher Pointer Arm (Left side, gesturing to board) -->
+                            <g class="teacher-pointer-arm">
+                                <!-- Bare forearm -->
+                                <path d="M198 156 L162 138" stroke="#E6B99B" stroke-width="9.5" stroke-linecap="round"/>
+                                <!-- Tailored flared short blush-peach blazer sleeve -->
+                                <path d="M206 142 L185 139 L176 155 L194 162 Z" fill="#F7D6CB" stroke="#E8BFA3" stroke-width="1"/>
+                                <path d="M202 143 L187 141 L180 153" stroke="#FCEAE3" stroke-width="1.2" stroke-linecap="round" fill="none"/>
+                                <!-- Delicate gold chain bracelet with clover charm on left wrist -->
+                                <line x1="168.5" y1="136.5" x2="165.5" y2="144.5" stroke="#D4A373" stroke-width="1.5" stroke-linecap="round"/>
+                                <g transform="translate(167, 140.5)">
+                                    <circle cx="0" cy="-1.2" r="0.9" fill="#E6C27A"/>
+                                    <circle cx="0" cy="1.2" r="0.9" fill="#E6C27A"/>
+                                    <circle cx="-1.2" cy="0" r="0.9" fill="#E6C27A"/>
+                                    <circle cx="1.2" cy="0" r="0.9" fill="#E6C27A"/>
+                                </g>
+                                <circle cx="160" cy="137" r="5.5" fill="#E6B99B"/>
+                                <!-- Wooden teaching pointer -->
+                                <line x1="158" y1="136" x2="112" y2="112" stroke="#D4A373" stroke-width="3.2" stroke-linecap="round"/>
+                                <circle cx="111" cy="111" r="3" fill="#FDE68A"/>
+                            </g>
+
+                            <!-- Minimalist flats peeking from under the long skirt -->
+                            <ellipse cx="206" cy="296" rx="9.5" ry="4" fill="#F7D6CB" stroke="#D4A373" stroke-width="1"/>
+                            <ellipse cx="230" cy="296" rx="9.5" ry="4" fill="#F7D6CB" stroke="#D4A373" stroke-width="1"/>
+
+                            <!-- High-Waisted Long Matching Blush-Peach Skirt (Cohesive two-piece set) -->
+                            <path d="M197 200 L239 200 L251 293 Q218 300 185 293 Z" fill="#F7D6CB" stroke="#E8BFA3" stroke-width="1.2"/>
+                            <!-- High waistband detail -->
+                            <path d="M197 200 L239 200 L239.8 206 L196.2 206 Z" fill="#F4CDBE" stroke="#E8BFA3" stroke-width="0.8"/>
+                            <!-- Soft vertical fold shadows & pale highlights -->
+                            <line x1="205" y1="207" x2="197" y2="293" stroke="#E8BFA3" stroke-width="1.2" opacity="0.75"/>
+                            <line x1="212" y1="207" x2="207" y2="295" stroke="#FCEAE3" stroke-width="1.4" opacity="0.8"/>
+                            <line x1="218" y1="207" x2="218" y2="296" stroke="#E8BFA3" stroke-width="1" opacity="0.5"/>
+                            <line x1="226" y1="207" x2="231" y2="295" stroke="#FCEAE3" stroke-width="1.4" opacity="0.8"/>
+                            <line x1="231" y1="207" x2="239" y2="293" stroke="#E8BFA3" stroke-width="1.2" opacity="0.75"/>
+
+                            <!-- Fitted Matte Black Square-Neck Inner Top -->
+                            <path d="M202 152 L234 152 L239 200 L197 200 Z" fill="#1A1A1A"/>
+                            <!-- Clean square neckline border -->
+                            <path d="M202 152 L234 152" stroke="#2D2D2D" stroke-width="1"/>
+                            <!-- Upper chest/collarbone skin above square neck -->
+                            <path d="M206 138 L230 138 L234 152 L202 152 Z" fill="#E6B99B"/>
+
+                            <!-- Refined Blush-Peach Open-Front Short-Sleeved Tailored Blazer (Smooth V/waterfall lapels) -->
+                            <!-- Left blazer panel -->
+                            <path d="M194 140 C197 137, 203 137, 208 139 C206 154, 208 175, 209 202 L195 201 C193 184, 193 158, 194 140 Z" fill="#F7D6CB" stroke="#E8BFA3" stroke-width="1.1"/>
+                            <!-- Left curved waterfall lapel fold + highlight -->
+                            <path d="M208 139 C204 152, 202 164, 206 177 C207 185, 208 194, 209 202" stroke="#E8BFA3" stroke-width="1.2" fill="none"/>
+                            <path d="M197 142 C196 158, 196 180, 197 199" stroke="#FCEAE3" stroke-width="1.3" stroke-linecap="round" fill="none"/>
+
+                            <!-- Right blazer panel -->
+                            <path d="M242 140 C239 137, 233 137, 228 139 C230 154, 228 175, 227 202 L241 201 C243 184, 243 158, 242 140 Z" fill="#F7D6CB" stroke="#E8BFA3" stroke-width="1.1"/>
+                            <!-- Right curved waterfall lapel fold + highlight -->
+                            <path d="M228 139 C232 152, 234 164, 230 177 C229 185, 228 194, 227 202" stroke="#E8BFA3" stroke-width="1.2" fill="none"/>
+                            <path d="M239 142 C240 158, 240 180, 239 199" stroke="#FCEAE3" stroke-width="1.3" stroke-linecap="round" fill="none"/>
+
+                            <!-- Right bare forearm with slightly flared tailored short sleeve -->
+                            <path d="M237 154 L252 195" stroke="#E6B99B" stroke-width="9.5" stroke-linecap="round"/>
+                            <path d="M234 139 L246 141 L255 157 L236 162 Z" fill="#F7D6CB" stroke="#E8BFA3" stroke-width="1"/>
+                            <path d="M243 142 L252 155" stroke="#FCEAE3" stroke-width="1.2" stroke-linecap="round" fill="none"/>
+                            <!-- Delicate gold chain bracelet with tiny clover charm on right wrist -->
+                            <line x1="244.5" y1="186" x2="253" y2="183" stroke="#D4A373" stroke-width="1.5" stroke-linecap="round"/>
+                            <g transform="translate(249, 184.5)">
+                                <circle cx="0" cy="-1.2" r="0.9" fill="#E6C27A"/>
+                                <circle cx="0" cy="1.2" r="0.9" fill="#E6C27A"/>
+                                <circle cx="-1.2" cy="0" r="0.9" fill="#E6C27A"/>
+                                <circle cx="1.2" cy="0" r="0.9" fill="#E6C27A"/>
+                            </g>
+                            <circle cx="253" cy="199" r="5" fill="#E6B99B"/>
+
+                            <!-- Neck & Delicate Gold Four-Leaf Clover Necklace resting on collarbone -->
+                            <rect x="211" y="129" width="14" height="12" rx="4" fill="#D8A788"/>
+                            <path d="M209 138 Q218 150 227 138" stroke="#D4A373" stroke-width="0.9" fill="none"/>
+                            <!-- Tiny four-leaf clover pendant -->
+                            <g transform="translate(218, 145.5)">
+                                <circle cx="0" cy="-1.7" r="1.35" fill="#E6C27A" stroke="#D4A373" stroke-width="0.35"/>
+                                <circle cx="0" cy="1.7" r="1.35" fill="#E6C27A" stroke="#D4A373" stroke-width="0.35"/>
+                                <circle cx="-1.7" cy="0" r="1.35" fill="#E6C27A" stroke="#D4A373" stroke-width="0.35"/>
+                                <circle cx="1.7" cy="0" r="1.35" fill="#E6C27A" stroke="#D4A373" stroke-width="0.35"/>
+                                <circle cx="0" cy="0" r="0.7" fill="#FAF7F2"/>
+                            </g>
+
+                            <!-- Head -->
+                            <ellipse cx="218" cy="112" rx="21.5" ry="24.5" fill="#E6B99B"/>
+                            <!-- Matching tiny gold stud/clover earrings -->
+                            <g transform="translate(195.5, 117.5)">
+                                <circle cx="0" cy="-1.3" r="1.1" fill="#E6C27A" stroke="#D4A373" stroke-width="0.3"/>
+                                <circle cx="0" cy="1.3" r="1.1" fill="#E6C27A" stroke="#D4A373" stroke-width="0.3"/>
+                                <circle cx="-1.3" cy="0" r="1.1" fill="#E6C27A" stroke="#D4A373" stroke-width="0.3"/>
+                                <circle cx="1.3" cy="0" r="1.1" fill="#E6C27A" stroke="#D4A373" stroke-width="0.3"/>
+                            </g>
+                            <g transform="translate(240.5, 117.5)">
+                                <circle cx="0" cy="-1.3" r="1.1" fill="#E6C27A" stroke="#D4A373" stroke-width="0.3"/>
+                                <circle cx="0" cy="1.3" r="1.1" fill="#E6C27A" stroke="#D4A373" stroke-width="0.3"/>
+                                <circle cx="-1.3" cy="0" r="1.1" fill="#E6C27A" stroke="#D4A373" stroke-width="0.3"/>
+                                <circle cx="1.3" cy="0" r="1.1" fill="#E6C27A" stroke="#D4A373" stroke-width="0.3"/>
+                            </g>
+                            <!-- Curly dark hairline pulled neatly back from forehead -->
+                            <path d="M196 112 C196 91, 206 85, 218 85 C230 85, 240 91, 240 112 C236 98, 228 92, 218 92 C208 92, 200 98, 196 112 Z" fill="#1E1411"/>
+                            <!-- Soft blush -->
+                            <ellipse cx="205" cy="118" rx="4" ry="2.2" fill="#E6B8A2" opacity="0.65"/>
+                            <ellipse cx="231" cy="118" rx="4" ry="2.2" fill="#E6B8A2" opacity="0.65"/>
+                            <!-- Eyes with blink -->
+                            <g class="eye-lid">
+                                <ellipse cx="210" cy="112" rx="2.6" ry="3.2" fill="#1E1411"/>
+                                <circle cx="211" cy="111" r="1" fill="#FFFFFF"/>
+                                <ellipse cx="226" cy="112" rx="2.6" ry="3.2" fill="#1E1411"/>
+                                <circle cx="227" cy="111" r="1" fill="#FFFFFF"/>
+                            </g>
+                            <!-- Warm smile -->
+                            <path d="M210 123 Q218 130 226 123" stroke="#8C4E41" stroke-width="2" stroke-linecap="round" fill="none"/>
+                        </g>
+
+                        <!-- FOUR TEENAGE STUDENTS (AGES 12–17) WITH NOTEBOOKS, PENS & LAPTOP -->
+                        <!-- Teen 1 (Tall boy in olive hoodie with open notebook & pen) -->
+                        <g class="student-group student-bob-1">
+                            <!-- Short styled hair & taller head -->
+                            <circle cx="332" cy="186" r="16" fill="#F1C7A8"/>
+                            <path d="M316 184 C315 168, 347 166, 348 183 C341 176, 323 176, 316 184 Z" fill="#3B2418"/>
+                            <path d="M324 179 Q332 175 340 179" stroke="#231712" stroke-width="1.4" fill="none"/>
+                            <circle cx="327" cy="187" r="2" fill="#231712"/>
+                            <circle cx="337" cy="187" r="2" fill="#231712"/>
+                            <path d="M327 194 Q332 198 337 194" stroke="#8C4E41" stroke-width="1.5" stroke-linecap="round" fill="none"/>
+                            <!-- Casual hoodie -->
+                            <path d="M308 246 L310 212 C310 202, 354 202, 354 212 L356 246 Z" fill="#5F7161"/>
+                            <line x1="326" y1="208" x2="326" y2="222" stroke="#FAF7F2" stroke-width="1.4" stroke-linecap="round"/>
+                            <line x1="338" y1="208" x2="338" y2="222" stroke="#FAF7F2" stroke-width="1.4" stroke-linecap="round"/>
+                            <!-- Desk -->
+                            <rect x="298" y="246" width="68" height="44" rx="5" fill="#B68A5C" stroke="#8C6239" stroke-width="2"/>
+                            <!-- Notebook & pen -->
+                            <rect x="305" y="241" width="38" height="6" rx="2" fill="#FAF7F2"/>
+                            <line x1="348" y1="242" x2="357" y2="236" stroke="#2F4A3C" stroke-width="2" stroke-linecap="round"/>
+                        </g>
+
+                        <!-- Teen 2 (Girl with ponytail in denim-blue jacket raising hand) -->
+                        <g class="student-group student-bob-2">
+                            <!-- Raised Hand -->
+                            <g class="hand-raise">
+                                <path d="M424 218 L432 174" stroke="#5B7B9A" stroke-width="8.5" stroke-linecap="round"/>
+                                <circle cx="433" cy="170" r="4.8" fill="#E6B99B"/>
+                            </g>
+                            <!-- Ponytail -->
+                            <path d="M421 180 C432 184, 434 198, 428 206 C424 198, 422 190, 418 184 Z" fill="#231712"/>
+                            <!-- Head -->
+                            <circle cx="408" cy="186" r="15.5" fill="#E6B99B"/>
+                            <path d="M392 184 C392 169, 424 169, 424 184 C417 177, 399 177, 392 184 Z" fill="#231712"/>
+                            <circle cx="403" cy="187" r="2" fill="#231712"/>
+                            <circle cx="413" cy="187" r="2" fill="#231712"/>
+                            <path d="M402 194 Q408 198 414 194" stroke="#8C4E41" stroke-width="1.5" stroke-linecap="round" fill="none"/>
+                            <!-- Casual jacket over cream t-shirt -->
+                            <path d="M385 246 L387 212 C387 202, 429 202, 429 212 L431 246 Z" fill="#5B7B9A"/>
+                            <path d="M402 204 L414 204 L414 246 L402 246 Z" fill="#FAF7F2"/>
+                            <!-- Desk -->
+                            <rect x="374" y="246" width="68" height="44" rx="5" fill="#B68A5C" stroke="#8C6239" stroke-width="2"/>
+                            <!-- Open laptop -->
+                            <rect x="392" y="226" width="32" height="20" rx="2.5" fill="#374151"/>
+                            <rect x="387" y="244" width="42" height="4" rx="2" fill="#6B7280"/>
+                            <circle cx="408" cy="236" r="2" fill="#FDE68A" opacity="0.8"/>
+                        </g>
+
+                        <!-- Teen 3 (Girl with long wavy hair in terracotta/peach sweater) -->
+                        <g class="student-group student-bob-3">
+                            <!-- Wavy hair back -->
+                            <path d="M470 184 C466 202, 469 220, 474 224 L500 224 C505 220, 508 202, 504 184 Z" fill="#4A2E1E"/>
+                            <!-- Head -->
+                            <circle cx="487" cy="187" r="15.5" fill="#F5D3BA"/>
+                            <path d="M471 184 C471 169, 503 169, 503 184 C495 177, 479 177, 471 184 Z" fill="#4A2E1E"/>
+                            <circle cx="482" cy="188" r="2" fill="#231712"/>
+                            <circle cx="492" cy="188" r="2" fill="#231712"/>
+                            <path d="M482 195 Q487 199 492 195" stroke="#8C4E41" stroke-width="1.5" stroke-linecap="round" fill="none"/>
+                            <!-- Casual sweater -->
+                            <path d="M464 246 L466 212 C466 202, 508 202, 508 212 L510 246 Z" fill="#D4957D"/>
+                            <!-- Desk -->
+                            <rect x="453" y="246" width="68" height="44" rx="5" fill="#B68A5C" stroke="#8C6239" stroke-width="2"/>
+                            <!-- Notebook -->
+                            <rect x="466" y="241" width="40" height="6" rx="2" fill="#FAF7F2"/>
+                            <line x1="471" y1="244" x2="498" y2="244" stroke="#D4A373" stroke-width="1.2"/>
+                        </g>
+
+                        <!-- Teen 4 (Tall boy in charcoal tee & styled hair with notebook) -->
+                        <g class="student-group student-bob-4">
+                            <!-- Head -->
+                            <circle cx="566" cy="185" r="16" fill="#C99473"/>
+                            <path d="M550 182 C549 166, 582 166, 582 182 C575 175, 557 175, 550 182 Z" fill="#1C1613"/>
+                            <circle cx="561" cy="186" r="2" fill="#231712"/>
+                            <circle cx="571" cy="186" r="2" fill="#231712"/>
+                            <path d="M561 193 Q566 198 571 193" stroke="#5A3228" stroke-width="1.5" stroke-linecap="round" fill="none"/>
+                            <!-- Casual charcoal t-shirt -->
+                            <path d="M542 246 L544 210 C544 200, 588 200, 588 210 L590 246 Z" fill="#3D4048"/>
+                            <!-- Desk -->
+                            <rect x="532" y="246" width="68" height="44" rx="5" fill="#B68A5C" stroke="#8C6239" stroke-width="2"/>
+                            <!-- Notebook & pen -->
+                            <rect x="546" y="241" width="38" height="6" rx="2" fill="#FAF7F2"/>
+                            <line x1="588" y1="242" x2="596" y2="236" stroke="#D92638" stroke-width="2" stroke-linecap="round"/>
+                        </g>
+                    </svg>
+                </div>
+
+                <!-- Interactive Action Bar -->
+                <div class="flex flex-col sm:flex-row items-center justify-between gap-4 mt-6 px-2">
+                    <p class="text-sm text-coffee/80 text-center sm:text-left">
+                        <span class="font-semibold text-coffeeDark">Lesson tip:</span>
+                        <span id="classroom-status">IELTS & PET prep is underway!</span>
+                    </p>
+                    <button id="mini-lesson-btn" class="px-6 py-3 rounded-full bg-coffee text-cream font-medium text-sm hover:bg-coffeeDark transition shadow-md hover:shadow-lg transform hover:-translate-y-0.5 active:scale-95 flex items-center gap-2">
+                        <span>📚</span>
+                        <span>Start a Mini Lesson</span>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION "WHY WE APPRECIATE YOU" -->
+        <section id="appreciate" class="max-w-5xl mx-auto px-4 sm:px-6 py-14 sm:py-20">
+            <div class="text-center max-w-2xl mx-auto mb-12 reveal">
+                <span class="text-gold font-medium text-sm tracking-widest uppercase">With Love & Gratitude</span>
+                <h2 class="font-serif text-3xl sm:text-4xl font-bold text-coffeeDark mt-2">
+                    Why We Appreciate You
+                </h2>
+                <div class="w-20 h-1 bg-gold/60 mx-auto rounded-full mt-4"></div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <!-- Card 1 -->
+                <article class="soft-card rounded-3xl p-7 reveal hover:shadow-lg transition duration-300">
+                    <div class="w-12 h-12 rounded-2xl bg-warmBeige flex items-center justify-center text-2xl mb-4">
+                        💡
+                    </div>
+                    <h3 class="font-serif text-xl font-bold text-coffeeDark mb-2">Clear Explanations</h3>
+                    <p class="text-coffee/80 leading-relaxed">
+                        Even the trickiest grammar rules became simple, logical, and easy to understand from the very first try.
+                    </p>
+                </article>
+
+                <!-- Card 2 -->
+                <article class="soft-card rounded-3xl p-7 reveal hover:shadow-lg transition duration-300" style="transition-delay: 80ms;">
+                    <div class="w-12 h-12 rounded-2xl bg-warmBeige flex items-center justify-center text-2xl mb-4">
+                        ☕
+                    </div>
+                    <h3 class="font-serif text-xl font-bold text-coffeeDark mb-2">Warm Atmosphere</h3>
+                    <p class="text-coffee/80 leading-relaxed">
+                        We looked forward to every lesson with a smile — you created a cozy space where making mistakes was never scary.
+                    </p>
+                </article>
+
+                <!-- Card 3 -->
+                <article class="soft-card rounded-3xl p-7 reveal hover:shadow-lg transition duration-300" style="transition-delay: 160ms;">
+                    <div class="w-12 h-12 rounded-2xl bg-warmBeige flex items-center justify-center text-2xl mb-4">
+                        🌟
+                    </div>
+                    <h3 class="font-serif text-xl font-bold text-coffeeDark mb-2">Support & Belief</h3>
+                    <p class="text-coffee/80 leading-relaxed">
+                        You always believed in us and motivated us to speak freely, helping us overcome the language barrier step by step.
+                    </p>
+                </article>
+
+                <!-- Card 4 -->
+                <article class="soft-card rounded-3xl p-7 reveal hover:shadow-lg transition duration-300" style="transition-delay: 240ms;">
+                    <div class="w-12 h-12 rounded-2xl bg-warmBeige flex items-center justify-center text-2xl mb-4">
+                        ❤️
+                    </div>
+                    <h3 class="font-serif text-xl font-bold text-coffeeDark mb-2">Love for the Language</h3>
+                    <p class="text-coffee/80 leading-relaxed">
+                        Thanks to you, English became more than just a school subject — it turned into a true joy and a window to the world.
+                    </p>
+                </article>
+            </div>
+        </section>
+
+        <!-- INTERACTIVE "WALL OF GRATITUDE" -->
+        <section id="wall" class="max-w-4xl mx-auto px-4 sm:px-6 py-14 sm:py-20">
+            <div class="soft-card rounded-[2.5rem] p-8 sm:p-12 text-center reveal relative overflow-hidden">
+                <span class="text-gold font-medium text-sm tracking-widest uppercase">Wall of Thanks</span>
+                <h2 class="font-serif text-3xl sm:text-4xl font-bold text-coffeeDark mt-2 mb-8">
+                    Wall of Gratitude
+                </h2>
+
+                <!-- Quote card (mini carousel) -->
+                <div class="min-h-[160px] flex flex-col justify-center items-center px-4 py-6 rounded-3xl bg-cream/90 border border-gold/25 mb-8">
+                    <div class="text-3xl mb-3">💌</div>
+                    <p id="quote-text" class="font-serif text-lg sm:text-xl italic text-coffeeDark max-w-xl leading-relaxed transition-opacity duration-300">
+                        “Humay Teacher, thank you for making every single lesson fly by! You are truly the best!”
+                    </p>
+                    <p id="quote-author" class="text-sm font-medium text-gold mt-3 transition-opacity duration-300">
+                        — Your grateful students
+                    </p>
+                </div>
+
+                <!-- Carousel controls -->
+                <div class="flex items-center justify-center gap-3 mb-8">
+                    <button id="prev-quote" class="w-10 h-10 rounded-full bg-warmBeige text-coffee hover:bg-gold hover:text-white transition flex items-center justify-center" aria-label="Previous wish">
+                        ←
+                    </button>
+                    <div id="quote-dots" class="flex items-center gap-2"></div>
+                    <button id="next-quote" class="w-10 h-10 rounded-full bg-warmBeige text-coffee hover:bg-gold hover:text-white transition flex items-center justify-center" aria-label="Next wish">
+                        →
+                    </button>
+                </div>
+
+                <!-- Main interactive confetti button -->
+                <div class="flex flex-col items-center gap-3">
+                    <button id="send-thanks-btn" class="px-8 py-4 rounded-full bg-gradient-to-r from-coffee to-coffeeDark text-cream font-semibold text-base sm:text-lg shadow-lg hover:shadow-xl transform hover:-translate-y-0.5 active:scale-95 transition flex items-center gap-2.5">
+                        <span>🎉</span>
+                        <span>Send Another Thank You</span>
+                        <span>💛</span>
+                    </button>
+                    <p class="text-sm text-coffee/75">
+                        Virtual hugs and hearts sent to Humay Teacher: 
+                        <span id="hug-counter" class="font-bold text-coffeeDark">128</span>
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION "OUR ENGLISH JOURNEY" -->
+        <section id="journey" class="max-w-5xl mx-auto px-4 sm:px-6 pt-10 pb-20">
+            <div class="rounded-[2.5rem] bg-coffee text-cream p-8 sm:p-14 text-center shadow-xl reveal relative overflow-hidden">
+                <!-- Decorative glows -->
+                <div class="absolute -top-12 -right-12 w-40 h-40 rounded-full bg-gold/15 blur-2xl"></div>
+                <div class="absolute -bottom-12 -left-12 w-40 h-40 rounded-full bg-softPink/15 blur-2xl"></div>
+
+                <span class="text-gold text-xs sm:text-sm font-semibold tracking-[0.2em] uppercase">
+                    Our English Journey
+                </span>
+
+                <blockquote class="font-serif text-2xl sm:text-3xl lg:text-4xl italic leading-snug max-w-3xl mx-auto mt-4 mb-6 text-cream">
+                    “A good teacher can inspire hope, ignite the imagination, and instill a love of learning.”
+                </blockquote>
+
+                <p class="text-cream/85 text-base sm:text-lg max-w-2xl mx-auto leading-relaxed mb-8">
+                    From the bottom of our hearts, we wish you endless happiness, great health, inspiration, success in every endeavor, and the brightest new adventures!
+                </p>
+
+                <!-- Appreciation tags -->
+                <div class="flex flex-wrap items-center justify-center gap-3 text-xs sm:text-sm">
+                    <span class="px-4 py-2 rounded-full bg-white/10 border border-gold/40 text-cream flex items-center gap-1.5 backdrop-blur-sm">
+                        <span>📚</span>
+                        <span>Inspiring Lessons</span>
+                    </span>
+                    <span class="px-4 py-2 rounded-full bg-white/10 border border-gold/40 text-cream flex items-center gap-1.5 backdrop-blur-sm">
+                        <span>☕</span>
+                        <span>Warm Atmosphere</span>
+                    </span>
+                    <span class="px-4 py-2 rounded-full bg-white/10 border border-gold/40 text-cream flex items-center gap-1.5 backdrop-blur-sm">
+                        <span>💛</span>
+                        <span>Best Mentor</span>
+                    </span>
+                    <span class="px-4 py-2 rounded-full bg-white/10 border border-gold/40 text-gold flex items-center gap-1.5 backdrop-blur-sm">
+                        <span>✨</span>
+                        <span>Endless Gratitude</span>
+                    </span>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="relative z-10 border-t border-gold/20 py-8 text-center text-sm text-coffee/70">
+        <p class="font-serif italic text-base text-coffee mb-1">With endless gratitude, your students 💛</p>
+        <p>Made with love especially for Humay Teacher</p>
+    </footer>
+
+    <script>
+        // --- 1. Плавающие слова и символы на фоне ---
+        const bgWords = ['Hello', 'Smile', 'Inspire', 'Thank you', 'Future', 'Dream', '✦', '♡', 'English', 'Magic', 'Shine'];
+        const bgContainer = document.getElementById('floating-bg');
+
+        function createBackgroundParticles() {
+            const count = 18;
+            for (let i = 0; i < count; i++) {
+                const el = document.createElement('span');
+                el.className = 'float-item';
+                el.textContent = bgWords[i % bgWords.length];
+                el.style.left = `${Math.random() * 94}%`;
+                el.style.fontSize = `${14 + Math.random() * 14}px`;
+                el.style.animationDuration = `${16 + Math.random() * 16}s`;
+                el.style.animationDelay = `${-Math.random() * 20}s`;
+                bgContainer.appendChild(el);
+            }
+        }
+        createBackgroundParticles();
+
+        // --- 2. Интерактивный аватар Humay Teacher ---
+        const avatar = document.getElementById('humay-avatar');
+        const compliments = [
+            'You are the best! 💛',
+            'Thank you! ✨',
+            'Inspiring! 🌟',
+            'Best lessons ever! 📚',
+            'So kind & smart! ♡',
+            'We appreciate you! 🌸'
+        ];
+
+        function spawnCompliment(x, y) {
+            // Создаем всплывающий комплимент
+            const textEl = document.createElement('div');
+            textEl.className = 'pop-particle text-coffeeDark bg-white/90 px-3 py-1 rounded-full border border-gold/40 text-sm shadow-sm';
+            textEl.textContent = compliments[Math.floor(Math.random() * compliments.length)];
+            textEl.style.left = `${x}px`;
+            textEl.style.top = `${y}px`;
+            textEl.style.setProperty('--rot', `${(Math.random() - 0.5) * 18}deg`);
+            document.body.appendChild(textEl);
+            setTimeout(() => textEl.remove(), 1450);
+
+            // Создаем 3-4 сердечка и звездочки вокруг клика
+            const icons = ['💛', '✨', '🌸', '⭐', '🤍'];
+            for (let i = 0; i < 4; i++) {
+                const iconEl = document.createElement('div');
+                iconEl.className = 'pop-particle text-xl';
+                iconEl.textContent = icons[Math.floor(Math.random() * icons.length)];
+                iconEl.style.left = `${x + (Math.random() - 0.5) * 90}px`;
+                iconEl.style.top = `${y + (Math.random() - 0.5) * 40}px`;
+                iconEl.style.setProperty('--rot', `${(Math.random() - 0.5) * 40}deg`);
+                document.body.appendChild(iconEl);
+                setTimeout(() => iconEl.remove(), 1400);
+            }
+        }
+
+        avatar.addEventListener('click', (e) => {
+            spawnCompliment(e.clientX, e.clientY);
+        });
+
+        avatar.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' || e.key === ' ') {
+                e.preventDefault();
+                const rect = avatar.getBoundingClientRect();
+                spawnCompliment(rect.left + rect.width / 2, rect.top + rect.height / 2);
+            }
+        });
+
+        // --- 3. "Wall of Gratitude" Carousel ---
+        const quotes = [
+            {
+                text: '“Humay Teacher, thank you for making every single lesson fly by! You are truly the best!”',
+                author: '— Your grateful students'
+            },
+            {
+                text: '“Thanks to you, I finally stopped being afraid to speak English. Thank you for believing in us!”',
+                author: '— From the whole class with warmth'
+            },
+            {
+                text: '“Your smile and energy woke us up better than any coffee. The coziest and clearest lessons in the world!”',
+                author: '— Thank you for everything!'
+            },
+            {
+                text: '“May your life be filled with as much joy and inspiration as you give to your students every day!”',
+                author: '— With endless respect'
+            }
+        ];
+
+        let currentQuote = 0;
+        const quoteText = document.getElementById('quote-text');
+        const quoteAuthor = document.getElementById('quote-author');
+        const dotsContainer = document.getElementById('quote-dots');
+
+        function renderDots() {
+            dotsContainer.innerHTML = '';
+            quotes.forEach((_, idx) => {
+                const dot = document.createElement('button');
+                dot.className = `h-2.5 rounded-full transition-all duration-300 ${idx === currentQuote ? 'w-7 bg-coffee' : 'w-2.5 bg-gold/40 hover:bg-gold'}`;
+                dot.setAttribute('aria-label', `Wish ${idx + 1}`);
+                dot.addEventListener('click', () => showQuote(idx));
+                dotsContainer.appendChild(dot);
+            });
+        }
+
+        function showQuote(index) {
+            currentQuote = (index + quotes.length) % quotes.length;
+            quoteText.style.opacity = '0';
+            quoteAuthor.style.opacity = '0';
+            setTimeout(() => {
+                quoteText.textContent = quotes[currentQuote].text;
+                quoteAuthor.textContent = quotes[currentQuote].author;
+                quoteText.style.opacity = '1';
+                quoteAuthor.style.opacity = '1';
+            }, 180);
+            renderDots();
+        }
+
+        document.getElementById('prev-quote').addEventListener('click', () => showQuote(currentQuote - 1));
+        document.getElementById('next-quote').addEventListener('click', () => showQuote(currentQuote + 1));
+        renderDots();
+
+        // --- 4. Счетчик обнимашек и фейерверк из конфетти ---
+        let hugCount = 128;
+        const heroHugCount = document.getElementById('hero-hug-count');
+        const hugCounter = document.getElementById('hug-counter');
+
+        function fireConfetti(originX, originY) {
+            const symbols = ['💛', '🎉', '✨', '🌸', '❤️', '⭐'];
+            const colors = ['#D4A373', '#E6B8A2', '#6B4423', '#F2E8DC', '#EAB308'];
+
+            for (let i = 0; i < 32; i++) {
+                const piece = document.createElement('div');
+                piece.className = 'confetti-piece';
+                const isEmoji = Math.random() > 0.45;
+                if (isEmoji) {
+                    piece.textContent = symbols[Math.floor(Math.random() * symbols.length)];
+                    piece.style.fontSize = `${14 + Math.random() * 14}px`;
+                } else {
+                    piece.style.width = `${6 + Math.random() * 6}px`;
+                    piece.style.height = `${10 + Math.random() * 6}px`;
+                    piece.style.borderRadius = '2px';
+                    piece.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+                }
+
+                const angle = Math.random() * Math.PI * 2;
+                const velocity = 90 + Math.random() * 210;
+                const tx = Math.cos(angle) * velocity;
+                const ty = Math.sin(angle) * velocity - 80;
+
+                piece.style.left = `${originX}px`;
+                piece.style.top = `${originY}px`;
+                piece.style.setProperty('--tx', `${tx}px`);
+                piece.style.setProperty('--ty', `${ty}px`);
+                piece.style.setProperty('--rot', `${(Math.random() - 0.5) * 520}deg`);
+                piece.style.setProperty('--dur', `${0.9 + Math.random() * 0.6}s`);
+
+                document.body.appendChild(piece);
+                setTimeout(() => piece.remove(), 1600);
+            }
+        }
+
+        function triggerThanks(btn) {
+            hugCount += 1;
+            heroHugCount.textContent = hugCount;
+            hugCounter.textContent = hugCount;
+
+            const rect = btn.getBoundingClientRect();
+            fireConfetti(rect.left + rect.width / 2, rect.top + rect.height / 2);
+        }
+
+        document.getElementById('send-thanks-btn').addEventListener('click', function () {
+            triggerThanks(this);
+        });
+        document.getElementById('header-hug-btn').addEventListener('click', function () {
+            triggerThanks(this);
+        });
+
+        // --- 5. Плавное появление элементов при прокрутке ---
+        const revealElements = document.querySelectorAll('.reveal');
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach((entry) => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, { threshold: 0.14 });
+
+        revealElements.forEach((el) => observer.observe(el));
+
+        // --- 6. Интерактивная сцена "In the Classroom with Humay Teacher" ---
+        const lessons = [
+            {
+                main: 'Reading • Writing',
+                sub: 'Listening • Speaking',
+                tip: 'Band 7.5+ Goal! ★',
+                status: 'IELTS & PET prep is underway!'
+            },
+            {
+                main: 'IELTS Essay',
+                sub: 'Structure & Linking',
+                tip: 'Plan before you write! ✦',
+                status: 'Students are outlining their Task 2 essays!'
+            },
+            {
+                main: 'PET (B1 Preliminary)',
+                sub: 'Key Vocabulary',
+                tip: 'Practice makes fluent! 💛',
+                status: 'The teens are cheering and sharing new phrases!'
+            },
+            {
+                main: 'Speak with confidence,',
+                sub: 'you are exam-ready!',
+                tip: 'So proud of you! 🌸',
+                status: 'Humay Teacher is smiling proudly at her class!'
+            }
+        ];
+
+        let lessonIndex = 0;
+        const boardGroup = document.getElementById('board-text-group');
+        const boardMain = document.getElementById('board-phrase-main');
+        const boardSub = document.getElementById('board-phrase-sub');
+        const boardTip = document.getElementById('board-phrase-tip');
+        const classroomStatus = document.getElementById('classroom-status');
+        const classroomBoard = document.getElementById('classroom-board');
+        const miniLessonBtn = document.getElementById('mini-lesson-btn');
+        const studentGroups = document.querySelectorAll('.student-group');
+
+        function advanceMiniLesson(originEl) {
+            lessonIndex = (lessonIndex + 1) % lessons.length;
+            const current = lessons[lessonIndex];
+
+            // Pop animation on chalkboard text
+            boardGroup.classList.remove('board-text-pop');
+            void boardGroup.offsetWidth;
+            boardMain.textContent = current.main;
+            boardSub.textContent = current.sub;
+            boardTip.textContent = current.tip;
+            classroomStatus.textContent = current.status;
+            boardGroup.classList.add('board-text-pop');
+
+            // Make all students cheer/bounce
+            studentGroups.forEach((student, idx) => {
+                student.classList.remove('student-cheer');
+                void student.offsetWidth;
+                setTimeout(() => student.classList.add('student-cheer'), idx * 70);
+            });
+
+            // Spawn a few joyful hearts & stars around the clicked element
+            const rect = originEl.getBoundingClientRect();
+            const icons = ['💛', '✨', '⭐', '📚', '🌸'];
+            for (let i = 0; i < 6; i++) {
+                const iconEl = document.createElement('div');
+                iconEl.className = 'pop-particle text-xl';
+                iconEl.textContent = icons[Math.floor(Math.random() * icons.length)];
+                iconEl.style.left = `${rect.left + rect.width * (0.2 + Math.random() * 0.6)}px`;
+                iconEl.style.top = `${rect.top + rect.height * 0.45}px`;
+                iconEl.style.setProperty('--rot', `${(Math.random() - 0.5) * 36}deg`);
+                document.body.appendChild(iconEl);
+                setTimeout(() => iconEl.remove(), 1450);
+            }
+        }
+
+        if (miniLessonBtn && classroomBoard) {
+            miniLessonBtn.addEventListener('click', () => advanceMiniLesson(miniLessonBtn));
+            classroomBoard.addEventListener('click', () => advanceMiniLesson(classroomBoard));
+            classroomBoard.addEventListener('keydown', (e) => {
+                if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    advanceMiniLesson(classroomBoard);
+                }
+            });
+        }
+    </script>
+</body>
+</html>
